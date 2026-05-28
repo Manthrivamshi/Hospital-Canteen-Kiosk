@@ -1,0 +1,29 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Logs
+.log
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDE / editor
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Build
+dist/
+build/
+
+# Mac
+.AppleDouble
+.LSOverride
+
+# Secrets
+.env

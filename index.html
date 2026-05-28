@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hospital Canteen Kiosk</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <path d="M10.7 18.2a7.5 7.5 0 1 1 5.3-12.8 7.5 7.5 0 0 1-5.3 12.8Zm0-2a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11Zm5.2.9 1.4-1.4 4.1 4.1-1.4 1.4-4.1-4.1Z" />
+      </symbol>
+      <symbol id="icon-cart" viewBox="0 0 24 24">
+        <path d="M7.2 19.2a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0Zm11.1 0a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0ZM5.3 4.6h15.1l-1.9 8.2a3 3 0 0 1-2.9 2.3H8.3a3 3 0 0 1-2.9-2.4L4 5.7H1.8v-2h3.1l.4.9Zm2.1 7.7a1 1 0 0 0 1 .8h7.2a1 1 0 0 0 1-.8L17.9 6.6H6.1l1.3 5.7Z" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" />
+      </symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24">
+        <path d="M5 11h14v2H5v-2Z" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M9 3h6l1 2h5v2H3V5h5l1-2Zm-3 6h12l-.8 10.1A3 3 0 0 1 14.2 22H9.8a3 3 0 0 1-3-2.9L6 9Zm3.2 2 .6 8h4.4l.6-8H9.2Z" />
+      </symbol>
+      <symbol id="icon-card" viewBox="0 0 24 24">
+        <path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 4h16V7H4v2Zm0 2v6h16v-6H4Zm2 3h5v2H6v-2Z" />
+      </symbol>
+      <symbol id="icon-receipt" viewBox="0 0 24 24">
+        <path d="M6 2h12v20l-3-1.7-3 1.7-3-1.7L6 22V2Zm2 3v13.6l1-.6 3 1.7 3-1.7 1 .6V5H8Zm2 3h4v2h-4V8Zm0 4h6v2h-6v-2Z" />
+      </symbol>
+      <symbol id="icon-upi" viewBox="0 0 24 24">
+        <path d="m7 3 9 9-9 9V3Zm2 4.8v8.4l4.2-4.2L9 7.8Zm6.2-3.8L21 12l-5.8 8h-2.5l5.8-8-5.8-8h2.5Z" />
+      </symbol>
+      <symbol id="icon-cash" viewBox="0 0 24 24">
+        <path d="M3 6h18v12H3V6Zm2 2v8h14V8H5Zm7 1a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm-5 1.2h2v2H7v-2Zm8 1.6h2v2h-2v-2Z" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m9.2 16.6-4.1-4.1L3.7 14l5.5 5.5L21 7.7l-1.4-1.4-10.4 10.3Z" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-cross"></span>
+            <span class="brand-fork"></span>
+          </div>
+          <div>
+            <p>CityCare Hospital</p>
+            <h1>Canteen Kiosk</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="clock" id="clock">--:--</div>
+          <button class="icon-text-button ghost" id="resetOrder" type="button">
+            <svg><use href="#icon-trash"></use></svg>
+            Clear
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="menu-area" aria-label="Food menu">
+          <div class="controls-row">
+            <div class="search-box">
+              <svg><use href="#icon-search"></use></svg>
+              <input id="searchInput" type="search" placeholder="Search food, drink, diet tag" autocomplete="off" />
+            </div>
+            <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menu categories"></div>
+          </div>
+
+          <div class="menu-grid" id="menuGrid"></div>
+        </section>
+
+        <aside class="checkout-panel" aria-label="Checkout">
+          <div class="panel-header">
+            <div>
+              <p>Current Order</p>
+              <h2 id="cartCount">0 items</h2>
+            </div>
+            <svg class="panel-icon" aria-hidden="true"><use href="#icon-cart"></use></svg>
+          </div>
+
+          <div class="mode-group" aria-label="Order type">
+            <button class="mode-button active" data-mode="Dine-in" type="button">Dine-in</button>
+            <button class="mode-button" data-mode="Takeaway" type="button">Takeaway</button>
+            <button class="mode-button" data-mode="Ward delivery" type="button">Ward</button>
+          </div>
+
+          <div class="ward-fields hidden" id="wardFields">
+            <label>
+              Ward or room
+              <input id="wardInput" type="text" placeholder="Example: B-204" />
+            </label>
+            <label>
+              Patient name
+              <input id="patientInput" type="text" placeholder="Optional" />
+            </label>
+          </div>
+
+          <div class="cart-list" id="cartList">
+            <div class="empty-cart">
+              <svg><use href="#icon-cart"></use></svg>
+              <p>No items added</p>
+            </div>
+          </div>
+
+          <div class="payment-section">
+            <p class="section-label">Payment</p>
+            <div class="payment-options" id="paymentOptions">
+              <button class="payment-button active" data-payment="UPI" type="button">
+                <svg><use href="#icon-upi"></use></svg>
+                UPI
+              </button>
+              <button class="payment-button" data-payment="Card" type="button">
+                <svg><use href="#icon-card"></use></svg>
+                Card
+              </button>
+              <button class="payment-button" data-payment="Cash" type="button">
+                <svg><use href="#icon-cash"></use></svg>
+                Cash
+              </button>
+            </div>
+            <div class="qr-preview" id="qrPreview" aria-label="UPI QR preview">
+              <div class="qr-grid" aria-hidden="true"></div>
+              <div>
+                <strong>UPI ready</strong>
+                <span>Amount updates automatically</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="totals">
+            <div>
+              <span>Subtotal</span>
+              <strong id="subtotal">Rs 0</strong>
+            </div>
+            <div>
+              <span>Service</span>
+              <strong id="serviceFee">Rs 0</strong>
+            </div>
+            <div class="grand-total">
+              <span>Total</span>
+              <strong id="total">Rs 0</strong>
+            </div>
+          </div>
+
+          <button class="pay-button" id="placeOrder" type="button" disabled>
+            <svg><use href="#icon-receipt"></use></svg>
+            Place order
+          </button>
+
+          <div class="recent-orders" id="recentOrders"></div>
+        </aside>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="success-modal">
+        <div class="success-icon">
+          <svg><use href="#icon-check"></use></svg>
+        </div>
+        <p>Order confirmed</p>
+        <h2 id="successTitle">Token 000</h2>
+        <div class="receipt-lines" id="receiptLines"></div>
+        <div class="modal-actions">
+          <button class="icon-text-button ghost" id="printReceipt" type="button">
+            <svg><use href="#icon-receipt"></use></svg>
+            Print
+          </button>
+          <button class="icon-text-button primary" id="newOrder" type="button">
+            <svg><use href="#icon-plus"></use></svg>
+            New order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
